@@ -11,8 +11,11 @@ def count_words(text):
 
     Practise: the counting idiom, counts[k] = counts.get(k, 0) + 1
     """
-    raise NotImplementedError("drill 1: count_words")
-
+    count = {}
+    for word in text.split():
+        word_index = word.lower()
+        count[word_index] = count.get(word_index,0) + 1
+    return count
 
 def invert(d):
     """Return a new dict with keys and values swapped.
@@ -25,7 +28,10 @@ def invert(d):
 
     Practise: iterating with .items() and building a new dict.
     """
-    raise NotImplementedError("drill 2: invert")
+    d_inverted = {}
+    for key, value in d.items():
+        d_inverted[value] = key
+    return d_inverted
 
 
 def safe_lookup(d, key, default=None):
@@ -38,7 +44,7 @@ def safe_lookup(d, key, default=None):
     Practise: .get() with a default. This is a one-liner -- do NOT use
     try/except (that is step 9, and it is the wrong tool here).
     """
-    raise NotImplementedError("drill 3: safe_lookup")
+    return d.get(key, default)
 
 
 def merge(a, b):
@@ -52,7 +58,10 @@ def merge(a, b):
 
     Practise: copying a dict and updating it -- or the newer  {**a, **b}  form.
     """
-    raise NotImplementedError("drill 4: merge")
+    c = dict(a)
+    for key, value in b.items():
+        c[key] = value
+    return c
 
 
 def unique_preserving_order(items):
@@ -65,7 +74,13 @@ def unique_preserving_order(items):
 
     Practise: a set used as a "have I seen this?" memory, alongside a list.
     """
-    raise NotImplementedError("drill 5: unique_preserving_order")
+    s_unique_items = set()
+    return_list = []
+    for elem in items:
+        if elem not in s_unique_items:
+            s_unique_items.add(elem)
+            return_list.append(elem)
+    return return_list
 
 
 def common_tags(a, b):
@@ -79,4 +94,4 @@ def common_tags(a, b):
 
     Practise: set(), the & operator, and sorted() to get a predictable order.
     """
-    raise NotImplementedError("drill 6: common_tags")
+    return sorted(list(set(a) & set(b)))

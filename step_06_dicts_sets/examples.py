@@ -61,6 +61,8 @@ print()
 
 a = {"python", "rust", "go"}
 b = {"go", "java"}
+
+print("a is ", type(a).__name__)
 print("a       =", a)
 print("b       =", b)
 print("a | b   =", a | b, "  <- union: in either")

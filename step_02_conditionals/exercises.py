@@ -87,7 +87,7 @@ def describe_empty(value):
     """
     return "empty" if not value else "has content"
 
-def sign(a):
+def str_sign(a):
     if a>0:
         return "positive"
     elif a == 0:

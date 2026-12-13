@@ -11,7 +11,12 @@ def initials(full_name):
 
     Practise: .split(), indexing [0], .upper(), and building a string in a loop.
     """
-    raise NotImplementedError("drill 1: initials")
+    name_list = full_name.split()
+    return_string = ""
+    for name in name_list:
+        initial = name[0:1].upper()+"."
+        return_string = return_string + initial
+    return return_string
 
 
 def reverse(text):
@@ -22,7 +27,7 @@ def reverse(text):
 
     Practise: the [::-1] slice. One line is enough.
     """
-    raise NotImplementedError("drill 2: reverse")
+    return text[::-1]
 
 
 def is_palindrome(text):
@@ -37,7 +42,9 @@ def is_palindrome(text):
 
     Practise: .lower(), .replace(), and reusing the [::-1] slice.
     """
-    raise NotImplementedError("drill 3: is_palindrome")
+    text_transformed=text.lower().replace(" ", "")
+    text_backwards=text_transformed[::-1]
+    return text_transformed==text_backwards
 
 
 def title_words(sentence):
@@ -54,7 +61,7 @@ def title_words(sentence):
 
     Practise: the split -> transform -> join round trip.
     """
-    raise NotImplementedError("drill 4: title_words")
+    return " ".join([word.capitalize() for word in sentence.split()])
 
 
 def csv_to_list(line):
@@ -66,7 +73,12 @@ def csv_to_list(line):
 
     Practise: .split(",") plus .strip() on each piece.
     """
-    raise NotImplementedError("drill 5: csv_to_list")
+    result=[]
+    for word in line.split(","):
+        if not word.strip():
+            continue
+        result.append(word.strip())
+    return result
 
 
 def mask_email(address):
@@ -83,4 +95,14 @@ def mask_email(address):
 
     Practise: .split("@"), indexing, slicing, and "*" * n to repeat a string.
     """
-    raise NotImplementedError("drill 6: mask_email")
+    addr_list=address.split("@")
+    domain=addr_list[1]
+    name=addr_list[0]
+    first_char=name[0:1]
+    count=len(name[1:])
+    if count:
+        mask="*"*count
+    else:
+        mask=""
+    return  first_char+mask+"@"+domain
+

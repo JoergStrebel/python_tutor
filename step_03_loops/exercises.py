@@ -10,7 +10,12 @@ def sum_to(n):
 
     Practise: the accumulator pattern, and range(1, n + 1) to include n.
     """
-    raise NotImplementedError("drill 1: sum_to")
+    sum = 0
+    if n < 1 :
+        return sum
+    for no in range(n+1):
+        sum += no
+    return sum
 
 
 def count_vowels(text):
@@ -22,8 +27,12 @@ def count_vowels(text):
 
     Practise: looping over a string, `in` for membership, an accumulator.
     """
-    raise NotImplementedError("drill 2: count_vowels")
-
+    strSource = text.lower().strip()
+    sumVowel = 0
+    for character in strSource:
+        if character in ['a','e','i','o','u']:
+            sumVowel += 1
+    return sumVowel
 
 def first_multiple_over(n, limit):
     """Return the smallest multiple of `n` that is strictly greater than `limit`.
@@ -37,7 +46,10 @@ def first_multiple_over(n, limit):
     Practise: a loop that stops early with `break` (or a `while` that stops on
     its own -- either is fine, but try `break` at least once).
     """
-    raise NotImplementedError("drill 3: first_multiple_over")
+    multiplier = 1
+    while multiplier*n <= limit:
+        multiplier += 1
+    return multiplier*n
 
 
 def skip_negatives(numbers):
@@ -51,7 +63,12 @@ def skip_negatives(numbers):
     (There is a much shorter way to do this -- you will meet it in step 8.
     Use the long form now.)
     """
-    raise NotImplementedError("drill 4: skip_negatives")
+    result = []
+    for iNum in numbers:
+        if iNum < 0:
+            continue
+        result.append(iNum)
+    return result
 
 
 def countdown(n):
@@ -64,7 +81,12 @@ def countdown(n):
     Practise: a `while` loop. Make sure something in the body moves n towards
     the exit, or the loop will never end.
     """
-    raise NotImplementedError("drill 5: countdown")
+    iter = n
+    result = []
+    while iter >= 1:
+        result.append(iter)
+        iter -= 1
+    return result
 
 
 def times_table(n):
@@ -77,4 +99,7 @@ def times_table(n):
 
     Practise: combining a loop with an f-string (step 1 coming back).
     """
-    raise NotImplementedError("drill 6: times_table")
+    result = []
+    for iter in range(1, 11):
+        result.append(f"{n} x {iter} = {n*iter}")
+    return result

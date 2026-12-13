@@ -13,8 +13,8 @@ def add_item(items, x):
 
     Practise: .append(), and noticing that the caller sees the change.
     """
-    raise NotImplementedError("drill 1: add_item")
-
+    items.append(x)
+    return items
 
 def second_largest(numbers):
     """Return the second largest DISTINCT value in `numbers`.
@@ -31,7 +31,8 @@ def second_largest(numbers):
 
     Practise: sorted(), indexing from the end, guarding against short lists.
     """
-    raise NotImplementedError("drill 2: second_largest")
+    resultlist = sorted(set(numbers),reverse=True)
+    return resultlist[1] if len(resultlist) >=2 else None
 
 
 def flatten(pairs):
@@ -42,7 +43,11 @@ def flatten(pairs):
 
     Practise: unpacking inside a for loop -- `for a, b in pairs:`
     """
-    raise NotImplementedError("drill 3: flatten")
+    result_list = []
+    for x,y in pairs:
+        result_list.append(x)
+        result_list.append(y)
+    return result_list
 
 
 def min_max(numbers):
@@ -54,7 +59,7 @@ def min_max(numbers):
 
     Practise: returning a tuple; the built-ins min() and max().
     """
-    raise NotImplementedError("drill 4: min_max")
+    return (min(numbers), max(numbers)) if numbers else (None, None)
 
 
 def rotate(items, k):
@@ -70,8 +75,9 @@ def rotate(items, k):
 
     Practise: slicing, list concatenation, and NOT modifying the input.
     """
-    raise NotImplementedError("drill 5: rotate")
-
+    if not items: return []
+    k = k % len(items)
+    return items[k:] + items[:k]
 
 def split_head_tail(items):
     """Return a tuple (first_item, list_of_the_rest).
@@ -82,4 +88,7 @@ def split_head_tail(items):
 
     Practise: star-unpacking -- `head, *tail = items`
     """
-    raise NotImplementedError("drill 6: split_head_tail")
+    if not items: return (None, [])
+    first_item, *list_of_the_rest = items
+    return first_item, list_of_the_rest
+
