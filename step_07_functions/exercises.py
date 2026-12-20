@@ -13,7 +13,7 @@ def power(base, exp=2):
 
     Practise: default parameter values.
     """
-    raise NotImplementedError("drill 1: power")
+    return base ** exp
 
 
 def make_greeting(name, greeting="Hello", punct="!"):
@@ -28,6 +28,7 @@ def make_greeting(name, greeting="Hello", punct="!"):
 
     Practise: several defaults, and an f-string (step 1 again).
     """
+    return f"{greeting}, {name}{punct}"
     raise NotImplementedError("drill 2: make_greeting")
 
 
@@ -40,6 +41,7 @@ def total(*nums):
 
     Practise: *args. Inside the function, `nums` is a tuple.
     """
+    return sum(nums)
     raise NotImplementedError("drill 3: total")
 
 
@@ -55,8 +57,7 @@ def describe(**kwargs):
 
     Practise: **kwargs, .items(), sorted(), and ", ".join()
     """
-    raise NotImplementedError("drill 4: describe")
-
+    return ", ".join(f"{key}={value}" for key, value in sorted(kwargs.items()))
 
 def apply_twice(fn, x):
     """Apply the function `fn` to `x`, then apply it to the result.
@@ -66,7 +67,7 @@ def apply_twice(fn, x):
 
     Practise: treating a function as an ordinary value you can call.
     """
-    raise NotImplementedError("drill 5: apply_twice")
+    return fn(fn(x))
 
 
 def make_accumulator():
@@ -83,4 +84,11 @@ def make_accumulator():
     Practise: a closure with `nonlocal`. Note you are returning the inner
     function itself -- write `return step`, not `return step()`.
     """
-    raise NotImplementedError("drill 6: make_accumulator")
+    count = 0
+
+    def increase(value):
+        nonlocal count
+        count += value
+        return count
+
+    return increase
