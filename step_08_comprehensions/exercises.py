@@ -9,7 +9,7 @@ def squares(n):
 
     Practise: a plain list comprehension over range(1, n + 1).
     """
-    raise NotImplementedError("drill 1: squares")
+    return [num**2 for num in range(1, n+1)]
 
 
 def evens(numbers):
@@ -21,7 +21,7 @@ def evens(numbers):
     Practise: a comprehension with an `if` filter. Compare it with your
     skip_negatives from step 3 -- same shape, a third of the lines.
     """
-    raise NotImplementedError("drill 2: evens")
+    return [num for num in numbers if num % 2 == 0 ]
 
 
 def lengths(words):
@@ -32,7 +32,7 @@ def lengths(words):
 
     Practise: a DICT comprehension -- {key_expr: value_expr for ...}
     """
-    raise NotImplementedError("drill 3: lengths")
+    return {word: len(word) for word in words}
 
 
 def numbered(items):
@@ -45,7 +45,7 @@ def numbered(items):
 
     Practise: enumerate(items, start=1) inside a comprehension.
     """
-    raise NotImplementedError("drill 4: numbered")
+    return [f"{p1}. {p2}" for p1, p2 in enumerate(items, start=1)]
 
 
 def pair_up(a, b):
@@ -59,7 +59,7 @@ def pair_up(a, b):
 
     Practise: zip() and list().
     """
-    raise NotImplementedError("drill 5: pair_up")
+    return list(zip(a,b))
 
 
 def sort_by_length(words):
@@ -75,4 +75,4 @@ def sort_by_length(words):
 
     Practise: sorted(..., key=len)
     """
-    raise NotImplementedError("drill 6: sort_by_length")
+    return sorted(words, key=len)

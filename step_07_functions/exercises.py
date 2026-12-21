@@ -57,7 +57,7 @@ def describe(**kwargs):
 
     Practise: **kwargs, .items(), sorted(), and ", ".join()
     """
-    return ", ".join(f"{key}={value}" for key, value in sorted(kwargs.items()))
+    return ", ".join([f"{key}={value}" for key, value in sorted(kwargs.items())])
 
 def apply_twice(fn, x):
     """Apply the function `fn` to `x`, then apply it to the result.
