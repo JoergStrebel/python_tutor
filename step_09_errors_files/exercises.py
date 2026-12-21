@@ -12,8 +12,12 @@ def parse_int(text, default=0):
     Practise: try/except ValueError. Keep the try block down to the one line
     that can actually fail.
     """
-    raise NotImplementedError("drill 1: parse_int")
-
+    try:
+        number = int(text)
+    except ValueError as exc:
+        return default
+    else:
+        return number
 
 def divide(a, b):
     """Return a / b, or None if b is zero.
@@ -23,7 +27,12 @@ def divide(a, b):
 
     Practise: catching ZeroDivisionError.
     """
-    raise NotImplementedError("drill 2: divide")
+    try:
+        fraction = a / b
+    except ZeroDivisionError:
+        return None
+    else:
+        return fraction
 
 
 def require_positive(n):
@@ -39,7 +48,10 @@ def require_positive(n):
     Practise: `raise ValueError(f"...")` -- reporting a problem rather than
     silently returning None.
     """
-    raise NotImplementedError("drill 3: require_positive")
+    if n>0:
+        return n
+    else:
+        raise ValueError(f"received negative value for n: {n}")
 
 
 def read_lines(path):
@@ -50,7 +62,10 @@ def read_lines(path):
 
     Practise: `with open(path) as f:` and stripping the newline off each line.
     """
-    raise NotImplementedError("drill 4: read_lines")
+    result_list = []
+    with open(path, "r") as f:
+        result_list = [line.rstrip("\n") for line in f.readlines()]
+    return result_list
 
 
 def write_lines(path, lines):
@@ -64,8 +79,12 @@ def write_lines(path, lines):
     Practise: `with open(path, "w") as f:` and remembering that f.write() does
     NOT add the newline for you.
     """
-    raise NotImplementedError("drill 5: write_lines")
-
+    count=0
+    with open(path, "w") as f:
+        for line in lines:
+            f.write(line+"\n")
+            count+=1
+    return count
 
 def count_lines(path):
     """Return the number of lines in the file, or 0 if the file does not exist.
@@ -74,4 +93,10 @@ def count_lines(path):
 
     Practise: catching FileNotFoundError, and reusing your own read_lines.
     """
-    raise NotImplementedError("drill 6: count_lines")
+    try:
+        lines_list = read_lines(path)
+    except FileNotFoundError:
+        return 0
+    else:
+        return len(lines_list)
+
