@@ -5,8 +5,8 @@ Unlike the earlier steps these drills ask you to write whole classes. Delete the
 """
 
 # You will need this import for drill 5.
-# from dataclasses import dataclass
-
+from dataclasses import dataclass
+from math import sqrt
 
 class Counter:
     """Drill 1: a counter that remembers its value.
@@ -23,13 +23,15 @@ class Counter:
     """
 
     def __init__(self, start=0):
-        raise NotImplementedError("drill 1: Counter.__init__")
+        self.value = start
 
     def increment(self, by=1):
-        raise NotImplementedError("drill 1: Counter.increment")
+        self.value += by
+        return self.value
 
     def reset(self):
-        raise NotImplementedError("drill 1: Counter.reset")
+        self.value = 0
+        return self.value
 
 
 class Rectangle:
@@ -47,16 +49,17 @@ class Rectangle:
     """
 
     def __init__(self, width, height):
-        raise NotImplementedError("drill 2: Rectangle.__init__")
+        self.width = width
+        self.height = height
 
     def area(self):
-        raise NotImplementedError("drill 2: Rectangle.area")
+        return self.width * self.height
 
     def perimeter(self):
-        raise NotImplementedError("drill 2: Rectangle.perimeter")
+        return 2 * self.width + 2 * self.height
 
     def __repr__(self):
-        raise NotImplementedError("drill 3: Rectangle.__repr__")
+        return f"Rectangle(width={self.width}, height={self.height})"
 
 
 class BankAccount:
@@ -75,14 +78,21 @@ class BankAccount:
     Practise: methods that change state, plus a `raise` guard from step 9.
     """
 
-    def __init__(self, owner, balance=0):
-        raise NotImplementedError("drill 4: BankAccount.__init__")
+    def __init__(self, owner: str, balance=0):
+        self.owner = owner
+        self.balance = balance
 
-    def deposit(self, amount):
-        raise NotImplementedError("drill 4: BankAccount.deposit")
+    def deposit(self, amount :int):
+        if amount >= 0:
+            self.balance += amount
+        return self.balance
 
-    def withdraw(self, amount):
-        raise NotImplementedError("drill 4: BankAccount.withdraw")
+    def withdraw(self, amount:int):
+        if amount >= 0:
+            if self.balance - amount <0:
+                raise ValueError(f"insufficient funds for withdrawal of {amount}")
+            self.balance -= amount
+        return self.balance
 
 
 # Drill 5: rewrite this as a dataclass.
@@ -99,11 +109,14 @@ class BankAccount:
 #
 # The distance formula is the square root of (dx squared + dy squared).
 # math.sqrt or the ** 0.5 operator will both do it.
+@dataclass
 class Point:
     """Drill 5: a point, as a dataclass."""
+    x: int
+    y: int
 
-    def distance_to(self, other):
-        raise NotImplementedError("drill 5: Point.distance_to")
+    def distance_to(self, other: "Point") -> float :
+        return sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
 
 
 class Stack:
@@ -125,19 +138,23 @@ class Stack:
     """
 
     def __init__(self):
-        raise NotImplementedError("drill 6: Stack.__init__")
+        self.store = []
 
-    def push(self, item):
-        raise NotImplementedError("drill 6: Stack.push")
+    def push(self, item) -> None:
+        self.store.append(item)
 
     def pop(self):
-        raise NotImplementedError("drill 6: Stack.pop")
+        return self.store.pop()
 
     def peek(self):
-        raise NotImplementedError("drill 6: Stack.peek")
+        return self.store[-1]
 
-    def is_empty(self):
-        raise NotImplementedError("drill 6: Stack.is_empty")
+    def is_empty(self) -> bool:
+        return not bool(self.store)
 
-    def __len__(self):
-        raise NotImplementedError("drill 6: Stack.__len__")
+    def __len__(self) -> int:
+        return len(self.store)
+
+    def __repr__(self) -> str:
+        return f"Stack({self.store[0:2]})"
+
