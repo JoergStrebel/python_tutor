@@ -52,6 +52,7 @@ print(f"{'.strip()':<22}{messy.strip()!r}")
 print(f"{'.lower()':<22}{messy.lower()!r}")
 print(f"{'.replace(...)':<22}{messy.replace('World', 'Python')!r}")
 print(f"{'.startswith(chained)':<22}{messy.strip().startswith('Hello')}")
+print(f"{'.startswith(chained)':<22}{messy.strip().startswith('Hello')}")
 print()
 
 # --- split and join are inverses --------------------------------------------

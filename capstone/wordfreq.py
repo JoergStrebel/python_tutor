@@ -16,7 +16,7 @@ import sys
 from pathlib import Path  # noqa: F401 -- you will need this for load_text/main
 
 
-def normalise(text):
+def normalise(text: str) -> list:
     """Turn raw text into a list of lowercase words with no edge punctuation.
 
     normalise("The cat, the CAT!")  -> ["the", "cat", "the", "cat"]
@@ -29,15 +29,22 @@ def normalise(text):
 
     Steps 4 and 8.
     """
-    raise NotImplementedError("normalise")
+    list_return = []
+    for word in text.split():
+        item = word.strip(string.punctuation).lower()
+        if item:
+            list_return.append(item)
+    return list_return
 
-
-def count_words(words):
+def count_words(words :list) -> dict:
     """Count how often each word appears. Step 6's counting idiom, unchanged."""
-    raise NotImplementedError("count_words")
+    dict_words = {} # dictionary string : count
+    for word in words:
+        dict_words[word] = dict_words.get(word, 0) + 1
+    return dict_words
 
 
-def top_n(counts, n):
+def top_n(counts: dict, n: int) -> list:
     """Return the n most common (word, count) pairs, most frequent first.
 
     Ties are broken alphabetically, so the result is always predictable:
@@ -49,21 +56,28 @@ def top_n(counts, n):
 
     Step 8.
     """
-    raise NotImplementedError("top_n")
+    return sorted(counts.items(), key=lambda tup: (-tup[1], tup[0]), reverse= False)[:n]
 
 
-def load_text(path):
+def load_text(path: str) -> str:
     """Return the contents of the file, or "" if it does not exist.
 
     A missing file is a normal outcome here, not a crash.
 
     Step 9.
     """
-    raise NotImplementedError("load_text")
+    if not path:
+        return ""
+
+    try:
+        path = Path(path)
+        return path.read_text()
+    except FileNotFoundError as err:
+        return ""
 
 
 class Report:
-    """The result of analysing one file. Step 10.
+    """The result of analysing one file. Step 10. The class receives the results of the analysis and creates a formatted output.
 
     Report("a.txt", {"the": 2, "cat": 1})
         .total_words()     -> 3
@@ -72,16 +86,17 @@ class Report:
         repr(...)          -> "Report(source='a.txt', distinct=2)"
     """
 
-    def __init__(self, source, counts):
-        raise NotImplementedError("Report.__init__")
+    def __init__(self, source: str, counts: dict):
+        self.source =  source
+        self.counts = counts
 
     def total_words(self):
-        raise NotImplementedError("Report.total_words")
+        return sum(self.counts.values())
 
     def distinct_words(self):
-        raise NotImplementedError("Report.distinct_words")
+        return len(self.counts.keys())
 
-    def format(self, n=5):
+    def format(self, n=5) -> str:
         """Return the whole report as one string, lines joined by "\\n".
 
         First line:  "<source>: <total> words, <distinct> distinct"
@@ -90,10 +105,14 @@ class Report:
         There is no trailing newline, and a report with no words is just the
         first line.
         """
-        raise NotImplementedError("Report.format")
+        str_result=f"{self.source}: {self.total_words()} words, {self.distinct_words()} distinct"
+        for item in list(enumerate(self.counts.items(),start=1))[:n]:
+            str_result += "\n"
+            str_result += f"{item[0]}. {item[1][0]} {item[1][1]}"
+        return str_result
 
     def __repr__(self):
-        raise NotImplementedError("Report.__repr__")
+        return f"Report(source='{self.source}', distinct={self.distinct_words()})"
 
 
 def main(argv):
@@ -115,8 +134,25 @@ def main(argv):
 
     Steps 2, 7 and 9.
     """
-    raise NotImplementedError("main")
+    if not argv:
+        return "usage: python3 wordfreq.py <path> [count]"
 
+    path = argv[0]
+
+    try:
+        limit = int(argv[1])
+    except IndexError:
+        limit = 5
+    except ValueError:
+        limit = 5
+    if not Path(path).exists():
+        return f"{path}: file not found"
+
+    freq_list=count_words(normalise(load_text(path)))
+    list_of_tuples = top_n(freq_list,len(freq_list))
+    result_dict = {k:v for k,v in list_of_tuples}
+
+    return Report(path,result_dict).format(limit)
 
 if __name__ == "__main__":
     # This block runs only when the file is executed directly, never when it is
