@@ -13,7 +13,7 @@ next one exists:
 
 import string
 import sys
-from pathlib import Path  # noqa: F401 -- you will need this for load_text/main
+from pathlib import Path
 
 
 def normalise(text: str) -> list:
@@ -29,16 +29,12 @@ def normalise(text: str) -> list:
 
     Steps 4 and 8.
     """
-    list_return = []
-    for word in text.split():
-        item = word.strip(string.punctuation).lower()
-        if item:
-            list_return.append(item)
-    return list_return
+    word_gen=(word.strip(string.punctuation).lower() for word in text.split())
+    return [word for word in word_gen if word]
 
 def count_words(words :list) -> dict:
     """Count how often each word appears. Step 6's counting idiom, unchanged."""
-    dict_words = {} # dictionary string : count
+    dict_words: dict[str, int] = {}
     for word in words:
         dict_words[word] = dict_words.get(word, 0) + 1
     return dict_words
@@ -56,7 +52,7 @@ def top_n(counts: dict, n: int) -> list:
 
     Step 8.
     """
-    return sorted(counts.items(), key=lambda tup: (-tup[1], tup[0]), reverse= False)[:n]
+    return sorted(counts.items(), key=lambda tup: (-tup[1], tup[0]))[:n]
 
 
 def load_text(path: str) -> str:
@@ -70,9 +66,9 @@ def load_text(path: str) -> str:
         return ""
 
     try:
-        path = Path(path)
-        return path.read_text()
-    except FileNotFoundError as err:
+        fs_path = Path(path)
+        return fs_path.read_text()
+    except FileNotFoundError:
         return ""
 
 
@@ -94,7 +90,7 @@ class Report:
         return sum(self.counts.values())
 
     def distinct_words(self):
-        return len(self.counts.keys())
+        return len(self.counts)
 
     def format(self, n=5) -> str:
         """Return the whole report as one string, lines joined by "\\n".
@@ -141,18 +137,14 @@ def main(argv):
 
     try:
         limit = int(argv[1])
-    except IndexError:
-        limit = 5
-    except ValueError:
+    except (IndexError,ValueError):
         limit = 5
     if not Path(path).exists():
         return f"{path}: file not found"
 
-    freq_list=count_words(normalise(load_text(path)))
-    list_of_tuples = top_n(freq_list,len(freq_list))
-    result_dict = {k:v for k,v in list_of_tuples}
-
-    return Report(path,result_dict).format(limit)
+    freq_dict=count_words(normalise(load_text(path)))
+    list_of_tuples = top_n(freq_dict,len(freq_dict))
+    return Report(path,dict(list_of_tuples)).format(limit)
 
 if __name__ == "__main__":
     # This block runs only when the file is executed directly, never when it is
