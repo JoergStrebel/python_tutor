@@ -1,12 +1,13 @@
-|                           | tuple (immutable) | set            | dict                    | list        | string (immutable)|
-|---------------------------|-------|----------------|-------------------------|-------------|--------|
-| create                    | t=(x,y) | set(), {1,2,3} | {}, {"a":1,"b":2,"c":3} | [], [1,2,3] | s: str, s="abc" |
-| append                    | tup1+=tup2 (rebinding!)      | set.add(), set.update()               | dict[key]=value                        | list.append(item)            | s += "text" (rebinding!)      |
-| insert at position        | t[:i] + (value,) + t[i+1:]      | <n.a., sets are unordered>               | <n.a.>                        | list.insert(index, item)            | s[:i] + value + s[i+1:]       |
-| delete at position        | t[:i] + t[i+1:]     | <n.a., sets are unordered>               | <n.a.>                        | del list[n], list.pop(n)   | s[:i] + s[i+1:]       |
-| delete element            | <list comprehension>      | set.remove(item), set.discard(item)               | del dict[key]                        | list.remove(item)            | <n.a.>       |
-| pop last element          | t[-1:]       | <n.a., sets are unordered>               | <n.a.>                        | list.pop()            | s[-1:]       |
-| iterate over all elements |       |                |                         |             |        |
-| get number of elements    |       |                |                         |             |        |
-| read from position        |       |                |                         |             |        |
-| check availability        |  N in t     |                |                         |             |  c in s      |
+|                           | tuple (immutable)          | set                                 | dict                                | list                     | string (immutable)       |
+|---------------------------|----------------------------|-------------------------------------|-------------------------------------|--------------------------|--------------------------|
+| create                    | t=(x,y)                    | set(), {1,2,3}                      | {}, {"a":1,"b":2,"c":3}             | [], [1,2,3]              | s: str, s="abc"          |
+| append                    | tup1+=tup2 (rebinding!)    | set.add(), set.update()             | dict[key]=value                     | list.append(item)        | s += "text" (rebinding!) |
+| insert at position        | t[:i] + (value,) + t[i:] | <n.a., sets are unordered>          | <n.a.>                              | list.insert(index, item) | s[:i] + value + s[i:]  |
+| delete at position        | t[:i] + t[i+1:]            | <n.a., sets are unordered>          | <n.a.>                              | del list[n], list.pop(n) | s[:i] + s[i+1:]          |
+| delete element            | <generator + tuple()>       | set.remove(item), set.discard(item) | del dict[key]                       | list.remove(item)        | <n.a.>                   |
+| pop last element          | read t[-1], remove t[:-1]     | <n.a., sets are unordered>          | <n.a.>                              | list.pop()               | read s[-1], remove s[:-1]       |
+| iterate over all elements | for elem in t              | for elem in set                     | for key in dict                     | for elem in list         | for elem in s            |
+| get number of elements    | len(t)                     | len(set)                            | len(dict)                           | len(list)                | len(s)                   |
+| read from position        | t[i]                       | <n.a., sets are unordered>          | <n.a.>                              | list[i]                  | s[i]                     |
+| read element              | <n.a.>                     | <n.a.>                              | dict[key] , dict.get(key)           | <n.a.>                   | <n.a.>                   |
+| check availability        | x in t                     | item in set                            | key in dict, value in dict.values() | item in list             | char in s                   |
